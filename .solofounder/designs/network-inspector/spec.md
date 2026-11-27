@@ -67,3 +67,26 @@ Ctrl/Cmd+K palette, / filter, ↑ ↓ move, Enter open, 1 to 6 tabs, C copy as, 
 ## AI-slop check
 
 No gradients, glass, emoji or decorative badges; one icon style (1.5 px stroke); no filler copy; sample traffic is realistic and labelled as the store example; tagline and description rewritten for the inspector.
+
+## Background capture and floating window (added 2026-11-28, awaiting approval)
+
+Decision: capture runs on sites the user turns on, whether or not DevTools is open. No host
+access is requested at install; each site is granted through optional host permissions.
+
+Screens (design canvas boards Toolbar-menu, Window, Window-off):
+
+1. **Toolbar menu, site off.** Title "Capture this site?", the host, primary "Capture this
+   site", a note that Chrome asks once and nothing leaves the browser, link "Open Netsift
+   window" with Alt+Shift+N.
+2. **Toolbar menu, capturing.** Red "Capturing" status, request and error counts, primary
+   "Open Netsift window", secondary Pause and "Stop capturing this site", link "Manage sites".
+   The toolbar icon shows a red count badge while a site is captured.
+3. **Floating window.** The full inspector (toolbar, quick filters, list, detail, status bar)
+   under a site bar: site picker, capture status, "This tab" or "All tabs on this site", Keep
+   on top. Streams and WebSocket messages update live ("Streaming now").
+4. **Window, site not captured.** "Netsift isn't capturing <host> yet", primary "Capture and
+   reload" (past requests can't be recovered), secondary "Capture from now on", and the list
+   of captured sites, which doubles as the site switcher.
+
+Rules: the icon opens a menu, never a window directly. Stop capturing removes access and asks
+whether to keep the log. Pause keeps access and the log. All copy goes in packages/constants.
