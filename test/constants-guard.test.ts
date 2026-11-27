@@ -2,10 +2,10 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { ASSETS, BRAND, UI_TEXT } from '@promptlens/constants';
+import { ASSETS, BRAND, UI_TEXT } from '@netsift/constants';
 
 /**
- * Brand content must come from @promptlens/constants. This test fails if any of it
+ * Brand content must come from @netsift/constants. This test fails if any of it
  * is typed out anywhere else, so a rename or copy change is always one edit.
  */
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));

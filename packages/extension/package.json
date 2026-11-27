@@ -1,5 +1,5 @@
 {
-  "name": "@promptlens/extension",
+  "name": "@netsift/extension",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -8,8 +8,8 @@
     "dev": "vite build --watch --mode development"
   },
   "dependencies": {
-    "@promptlens/constants": "*",
-    "@promptlens/core": "*"
+    "@netsift/constants": "*",
+    "@netsift/core": "*"
   },
   "devDependencies": {
     "fake-indexeddb": "^6.2.8"

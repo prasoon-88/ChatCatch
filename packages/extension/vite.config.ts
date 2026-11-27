@@ -9,7 +9,7 @@ const fromHere = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 /** Emits manifest.json, generated from the constants package. */
 function manifestPlugin(): Plugin {
   return {
-    name: 'promptlens-manifest',
+    name: 'netsift-manifest',
     generateBundle() {
       this.emitFile({
         type: 'asset',

@@ -3,13 +3,13 @@
  * Nothing outside this package may hardcode these values: a test enforces it.
  */
 export const BRAND = {
-  name: 'PromptLens',
+  name: 'Netsift',
   tagline: 'Find, read and copy any request in seconds.',
   /** Used for the Chrome Web Store and the manifest (Chrome limit: 132 characters). */
   description:
     'A faster network inspector for DevTools: filter language, JSON, stream, GraphQL and AI viewers, copy as cURL with secrets masked.',
-  /** Title of the tab PromptLens adds to Chrome DevTools. */
-  panelTitle: 'Agent',
+  /** Title of the tab Netsift adds to Chrome DevTools. */
+  panelTitle: 'Netsift',
   /** Extension version. Bump here; the manifest is generated from it. */
   version: '0.1.0',
   links: {

@@ -1,10 +1,10 @@
-# PromptLens
+# Netsift
 
-**Extract & copy AI agent context from DevTools.**
+**Find, read and copy any request in seconds.**
 
-PromptLens is a Chrome DevTools extension that turns the AI API calls in your Network tab into a clean, readable chat you can copy in one click. No SDK, no server, no permissions: everything stays in your browser.
+Netsift is a faster network inspector for Chrome DevTools: a `key:value` filter language (`status:>=400 method:POST domain:api.*`), viewers for JSON, event streams, GraphQL and AI chats, and copy as cURL with secrets masked. No SDK, no server, no permissions: everything stays in your browser.
 
-> Status: milestone 0 (foundation). Network capture and the chat view arrive in milestones 1 and 2.
+> Status: milestone 1 (core engine) done. The panel and viewers arrive in milestone 2. Design decisions are in [docs/adr](docs/adr).
 
 ## Getting started
 
@@ -16,14 +16,14 @@ npm run build        # builds the extension into packages/extension/dist
 npm run check        # type check, lint and tests
 ```
 
-Load it in Chrome: open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose `packages/extension/dist`. Open DevTools on any page and look for the **Agent** tab.
+Load it in Chrome: open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose `packages/extension/dist`. Open DevTools on any page and look for the **Netsift** tab.
 
 ## Repo layout
 
 | Path | What lives there |
 | --- | --- |
 | `packages/constants` | All brand content: name, tagline, description, links, colors, image paths, UI copy, provider list |
-| `packages/core` | Pure TypeScript logic with no Chrome APIs: conversation model, provider adapters, registry |
+| `packages/core` | Pure TypeScript with no Chrome or DOM: request model, HAR normalizer, classifiers, masking, session store, filter language, plug-in contracts |
 | `packages/extension` | The Chrome DevTools extension (Vite + Preact). `manifest.json` is generated from constants |
 | `assets/brand` | Logo and icons, generated from constants by `npm run icons` |
 | `scripts` | Build helpers |

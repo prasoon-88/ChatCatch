@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ASSETS, BRAND } from '@promptlens/constants';
+import { ASSETS, BRAND } from '@netsift/constants';
 import { buildManifest, MANIFEST_DESCRIPTION_LIMIT } from '../src/manifest.ts';
 import { PAGES } from '../src/paths.ts';
 

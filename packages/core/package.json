@@ -1,5 +1,5 @@
 {
-  "name": "@promptlens/core",
+  "name": "@netsift/core",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -7,6 +7,6 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@promptlens/constants": "*"
+    "@netsift/constants": "*"
   }
 }

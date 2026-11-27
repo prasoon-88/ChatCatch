@@ -1,5 +1,5 @@
 import { render } from 'preact';
-import { BRAND } from '@promptlens/constants';
+import { BRAND } from '@netsift/constants';
 import { App } from './App.tsx';
 
 document.title = `${BRAND.name} · ${BRAND.panelTitle}`;

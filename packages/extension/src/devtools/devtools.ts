@@ -1,4 +1,4 @@
-import { ASSETS, BRAND } from '@promptlens/constants';
+import { ASSETS, BRAND } from '@netsift/constants';
 import { PAGES } from '../paths.ts';
 
 // Adds our tab to Chrome DevTools. Network capture is wired up in milestone 1.

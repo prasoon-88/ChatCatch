@@ -1,5 +1,5 @@
 {
-  "name": "promptlens-monorepo",
+  "name": "netsift-monorepo",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -9,8 +9,8 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "build": "npm run build --workspace @promptlens/extension",
-    "dev": "npm run dev --workspace @promptlens/extension",
+    "build": "npm run build --workspace @netsift/extension",
+    "dev": "npm run dev --workspace @netsift/extension",
     "icons": "node scripts/generate-icons.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",

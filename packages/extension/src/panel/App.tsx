@@ -1,4 +1,4 @@
-import { ASSETS, BRAND, UI_TEXT } from '@promptlens/constants';
+import { ASSETS, BRAND, UI_TEXT } from '@netsift/constants';
 
 export function App() {
   return (

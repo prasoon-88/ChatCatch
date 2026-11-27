@@ -13,7 +13,7 @@ const coreBoundary = {
       {
         patterns: [
           { group: ['preact', 'preact/*', '@preact/*'], message: 'core has no UI. Put rendering in packages/extension.' },
-          { group: ['@promptlens/extension', '@promptlens/site', '**/extension/**', '**/site/**'], message: 'core must not depend on a host package.' },
+          { group: ['@netsift/extension', '@netsift/site', '**/extension/**', '**/site/**'], message: 'core must not depend on a host package.' },
           { group: ['chrome', '@types/chrome'], message: 'core must not use Chrome APIs. Add a CaptureSource in packages/extension.' },
         ],
       },

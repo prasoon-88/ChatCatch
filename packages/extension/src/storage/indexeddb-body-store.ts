@@ -1,4 +1,4 @@
-import type { BodyStore, StoredBody } from '@promptlens/core';
+import type { BodyStore, StoredBody } from '@netsift/core';
 
 const STORE = 'bodies';
 const VERSION = 1;

@@ -1,4 +1,4 @@
-import { ASSETS, BRAND, ICON_SIZES } from '@promptlens/constants';
+import { ASSETS, BRAND, ICON_SIZES } from '@netsift/constants';
 import { PAGES } from './paths.ts';
 
 /** Chrome rejects manifest descriptions longer than this. */

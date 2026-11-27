@@ -1,4 +1,4 @@
-/** API formats PromptLens understands. Each one has an adapter in `@promptlens/core`. */
+/** API formats the AI chat viewer understands. Each one has an adapter in `@netsift/core`. */
 export const PROVIDER_FORMATS = {
   openaiChat: { id: 'openai-chat', label: 'OpenAI Chat Completions' },
   openaiResponses: { id: 'openai-responses', label: 'OpenAI Responses' },
