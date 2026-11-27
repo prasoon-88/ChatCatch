@@ -9,8 +9,8 @@ export function App() {
         <span class="panel__tagline">{BRAND.tagline}</span>
       </header>
       <section class="panel__empty">
-        <h1>{UI_TEXT.emptyStateTitle}</h1>
-        <p>{UI_TEXT.emptyStateBody}</p>
+        <h1>{UI_TEXT.emptyTitle}</h1>
+        <p>{UI_TEXT.emptyBody}</p>
         <p class="panel__note">{UI_TEXT.privacyNote}</p>
       </section>
     </main>

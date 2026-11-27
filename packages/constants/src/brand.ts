@@ -4,10 +4,10 @@
  */
 export const BRAND = {
   name: 'PromptLens',
-  tagline: 'Extract & copy AI agent context from DevTools.',
+  tagline: 'Find, read and copy any request in seconds.',
   /** Used for the Chrome Web Store and the manifest (Chrome limit: 132 characters). */
   description:
-    'See what your AI agent actually sent and received, as a clean, copyable chat right inside DevTools.',
+    'A faster network inspector for DevTools: filter language, JSON, stream, GraphQL and AI viewers, copy as cURL with secrets masked.',
   /** Title of the tab PromptLens adds to Chrome DevTools. */
   panelTitle: 'Agent',
   /** Extension version. Bump here; the manifest is generated from it. */
