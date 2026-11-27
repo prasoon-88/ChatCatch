@@ -1,0 +1,14 @@
+{
+  "name": "@promptlens/extension",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch --mode development"
+  },
+  "dependencies": {
+    "@promptlens/constants": "*",
+    "@promptlens/core": "*"
+  }
+}
