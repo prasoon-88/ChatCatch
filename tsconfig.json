@@ -10,6 +10,7 @@
     "noEmit": true,
     "strict": true,
     "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
     "noImplicitOverride": true,
     "skipLibCheck": true,
     "jsx": "react-jsx",

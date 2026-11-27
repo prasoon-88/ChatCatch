@@ -1,22 +1,31 @@
-import type { ProviderAdapter } from './adapter.ts';
-import type { CapturedRequest } from './model.ts';
-
-export interface AdapterRegistry {
-  readonly adapters: readonly ProviderAdapter[];
-  /** The first adapter that recognizes the request, or null when it is not AI traffic. */
-  find(request: CapturedRequest): ProviderAdapter | null;
+/** Anything that can be registered: plug-ins are identified by a unique id. */
+export interface Identified {
+  readonly id: string;
 }
 
-export function createRegistry(adapters: readonly ProviderAdapter[]): AdapterRegistry {
-  const formats = new Set<string>();
-  for (const adapter of adapters) {
-    if (formats.has(adapter.format)) {
-      throw new Error(`Two adapters are registered for the format "${adapter.format}".`);
+export interface Registry<T extends Identified> {
+  /** Plug-ins in registration order, which is also their priority order. */
+  readonly items: readonly T[];
+  get(id: string): T | undefined;
+  has(id: string): boolean;
+}
+
+/**
+ * Creates an immutable registry. Every plug-in kind (capture sources, classifiers,
+ * filter fields, viewers, exporters) uses this, so adding one is a single line.
+ * Throws on duplicate ids because that is a programming error caught by tests.
+ */
+export function createRegistry<T extends Identified>(items: readonly T[]): Registry<T> {
+  const byId = new Map<string, T>();
+  for (const item of items) {
+    if (byId.has(item.id)) {
+      throw new Error(`Duplicate plug-in id "${item.id}".`);
     }
-    formats.add(adapter.format);
+    byId.set(item.id, item);
   }
   return {
-    adapters,
-    find: (request) => adapters.find((adapter) => adapter.matches(request)) ?? null,
+    items,
+    get: (id) => byId.get(id),
+    has: (id) => byId.has(id),
   };
 }

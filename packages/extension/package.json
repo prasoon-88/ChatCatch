@@ -10,5 +10,8 @@
   "dependencies": {
     "@promptlens/constants": "*",
     "@promptlens/core": "*"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.8"
   }
 }
