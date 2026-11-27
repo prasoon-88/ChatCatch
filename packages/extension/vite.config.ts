@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 import preact from '@preact/preset-vite';
 import { buildManifest } from './src/manifest.ts';
-import { PAGES } from './src/paths.ts';
+import { PAGES, SCRIPTS } from './src/paths.ts';
 
 const fromHere = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
@@ -33,6 +33,13 @@ export default defineConfig({
       input: {
         devtools: fromHere(PAGES.devtools),
         panel: fromHere(PAGES.panel),
+        popup: fromHere(PAGES.popup),
+        window: fromHere(PAGES.window),
+        background: fromHere('src/background/index.ts'),
+      },
+      output: {
+        // The manifest points at background.js by name; everything else is content-hashed.
+        entryFileNames: (chunk) => (chunk.name === 'background' ? SCRIPTS.background : 'assets/[name]-[hash].js'),
       },
     },
   },

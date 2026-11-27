@@ -4,14 +4,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "vite build",
-    "dev": "vite build --watch --mode development"
+    "build": "node scripts/build.ts",
+    "dev": "node scripts/build.ts --watch",
+    "e2e": "node e2e/capture.e2e.ts"
   },
   "dependencies": {
     "@netsift/constants": "*",
     "@netsift/core": "*"
   },
   "devDependencies": {
-    "fake-indexeddb": "^6.2.8"
+    "fake-indexeddb": "6.2.8",
+    "playwright": "^1.63.0"
   }
 }

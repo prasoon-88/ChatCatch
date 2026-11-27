@@ -13,11 +13,20 @@ describe('buildManifest', () => {
     expect(manifest.homepage_url).toBe(BRAND.links.repo);
   });
 
-  it('is a Manifest V3 DevTools extension with no permissions', () => {
+  it('asks for no site access at install, only per site later', () => {
     expect(manifest.manifest_version).toBe(3);
     expect(manifest.devtools_page).toBe(PAGES.devtools);
-    expect(manifest.permissions).toBeUndefined();
     expect(manifest.host_permissions).toBeUndefined();
+    expect(manifest.optional_host_permissions).toEqual(['http://*/*', 'https://*/*']);
+    // None of these show an install warning in Chrome.
+    expect(manifest.permissions).toEqual(['storage', 'scripting', 'webRequest', 'activeTab']);
+    expect(manifest.content_scripts).toBeUndefined();
+  });
+
+  it('opens the toolbar menu and the window shortcut', () => {
+    expect(manifest.action?.default_popup).toBe(PAGES.popup);
+    expect(manifest.background).toEqual({ service_worker: 'background.js', type: 'module' });
+    expect(manifest.commands?.['open-window']?.suggested_key).toEqual({ default: 'Alt+Shift+N' });
   });
 
   it('uses the icon paths from the constants', () => {

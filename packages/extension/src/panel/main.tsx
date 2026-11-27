@@ -1,17 +1,14 @@
 import { render } from 'preact';
 import { BRAND } from '@netsift/constants';
+import { createSessionClient } from '../ui/session-client.ts';
+import { applyTheme } from '../ui/theme.ts';
+import '../ui/ui.css';
 import { App } from './App.tsx';
 
-document.title = `${BRAND.name} · ${BRAND.panelTitle}`;
+applyTheme();
+document.title = BRAND.name;
 
-// Brand colors come from constants, exposed to the stylesheet as CSS variables.
-const root = document.documentElement.style;
-root.setProperty('--brand-primary', BRAND.colors.primary);
-root.setProperty('--brand-primary-strong', BRAND.colors.primaryStrong);
-root.setProperty('--brand-on-primary', BRAND.colors.onPrimary);
-
+const client = createSessionClient(() => {});
 const mount = document.getElementById('app');
-if (!mount) {
-  throw new Error('The panel page is missing its #app element.');
-}
-render(<App />, mount);
+if (!mount) throw new Error('The panel page is missing its #app element.');
+render(<App client={client} tabId={chrome.devtools.inspectedWindow.tabId} />, mount);

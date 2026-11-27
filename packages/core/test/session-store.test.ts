@@ -75,7 +75,7 @@ describe('session store', () => {
     await pending;
     expect(store.list()).toEqual([]);
     expect(await memory.get('r1:response')).toBeUndefined();
-    expect(listener).toHaveBeenCalledWith({ type: 'cleared' });
+    expect(listener).toHaveBeenCalledWith({ type: 'cleared', site: null });
     expect(listener).not.toHaveBeenCalledWith(expect.objectContaining({ type: 'added' }));
   });
 

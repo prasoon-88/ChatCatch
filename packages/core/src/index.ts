@@ -8,6 +8,7 @@ export * from './masking/mask.ts';
 export * from './masking/rules.ts';
 export * from './masking/redactor.ts';
 export * from './store/body-store.ts';
+export * from './store/record-store.ts';
 export * from './store/session-store.ts';
 export * from './query/filter-field.ts';
 export * from './query/comparison.ts';

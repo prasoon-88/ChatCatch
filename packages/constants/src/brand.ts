@@ -7,7 +7,7 @@ export const BRAND = {
   tagline: 'Find, read and copy any request in seconds.',
   /** Used for the Chrome Web Store and the manifest (Chrome limit: 132 characters). */
   description:
-    'A faster network inspector for DevTools: filter language, JSON, stream, GraphQL and AI viewers, copy as cURL with secrets masked.',
+    'A network inspector for Chrome that records in the background on sites you choose. Filter, read JSON, streams and WebSockets.',
   /** Title of the tab Netsift adds to Chrome DevTools. */
   panelTitle: 'Netsift',
   /** Extension version. Bump here; the manifest is generated from it. */

@@ -2,9 +2,9 @@
 
 **Find, read and copy any request in seconds.**
 
-Netsift is a faster network inspector for Chrome DevTools: a `key:value` filter language (`status:>=400 method:POST domain:api.*`), viewers for JSON, event streams, GraphQL and AI chats, and copy as cURL with secrets masked. No SDK, no server, no permissions: everything stays in your browser.
+Netsift is a network inspector for Chrome. Turn it on for a site from the toolbar icon and it records that site's requests in the background, even with DevTools closed. Open the floating window (Alt+Shift+N) or the Netsift tab in DevTools to filter with `status:>=400 method:POST domain:api.*`, read JSON, event streams and WebSocket messages, and see headers with secrets masked. Nothing leaves your browser.
 
-> Status: milestone 1 (core engine) done. The panel and viewers arrive in milestone 2. Design decisions are in [docs/adr](docs/adr).
+> Status: milestone 2 in progress. Background capture, the toolbar menu, the floating window and the JSON, event stream and WebSocket viewers work. Copy as cURL, compare and HAR come in milestone 3. Design decisions are in [docs/adr](docs/adr).
 
 ## Getting started
 
@@ -13,10 +13,11 @@ Requires Node 22.18 or newer.
 ```sh
 npm install
 npm run build        # builds the extension into packages/extension/dist
-npm run check        # type check, lint and tests
+npm run check        # type check, lint and unit tests
+npm run e2e          # builds, then runs the extension in Chromium against a test site
 ```
 
-Load it in Chrome: open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose `packages/extension/dist`. Open DevTools on any page and look for the **Netsift** tab.
+Load it in Chrome: open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose `packages/extension/dist`. Open any website, click the Netsift icon and choose **Capture this site**.
 
 ## Repo layout
 
@@ -24,7 +25,7 @@ Load it in Chrome: open `chrome://extensions`, turn on **Developer mode**, click
 | --- | --- |
 | `packages/constants` | All brand content: name, tagline, description, links, colors, image paths, UI copy, provider list |
 | `packages/core` | Pure TypeScript with no Chrome or DOM: request model, HAR normalizer, classifiers, masking, session store, filter language, plug-in contracts |
-| `packages/extension` | The Chrome DevTools extension (Vite + Preact). `manifest.json` is generated from constants |
+| `packages/extension` | The extension (Vite + Preact): page recorder, background worker, toolbar menu, floating window, DevTools tab. `manifest.json` is generated from constants |
 | `assets/brand` | Logo and icons, generated from constants by `npm run icons` |
 | `scripts` | Build helpers |
 
