@@ -24,7 +24,11 @@ const forbidden: { label: string; value: string; ignoreCase: boolean }[] = [
     .map((value) => ({ label: 'brand color', value, ignoreCase: true })),
   { label: 'logo path', value: ASSETS.logo, ignoreCase: false },
   ...Object.values(ASSETS.icons).map((value) => ({ label: 'icon path', value, ignoreCase: false })),
-  ...Object.values(UI_TEXT).map((value) => ({ label: 'UI text', value, ignoreCase: false })),
+  ...Object.values(UI_TEXT)
+    .filter((value): value is Extract<typeof value, string> => typeof value === 'string')
+    // Single words like "Request" or "JSON" also appear in code; guard phrases of 3+ words.
+    .filter((value) => value.trim().split(/\s+/).length >= 3)
+    .map((value) => ({ label: 'UI text', value, ignoreCase: false })),
 ];
 
 export function findHardcodedBrand(text: string): string[] {
